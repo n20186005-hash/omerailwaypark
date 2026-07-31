@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="青梅鉄道公園">
+  <rect width="64" height="64" rx="18" fill="#191816"/>
+  <circle cx="32" cy="25" r="15" fill="#fff9ef"/>
+  <rect x="14" y="34" width="36" height="13" rx="5" fill="#e6541a"/>
+  <circle cx="23" cy="49" r="4" fill="#fff9ef"/>
+  <circle cx="41" cy="49" r="4" fill="#fff9ef"/>
+</svg>

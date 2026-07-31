@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ItineraryButton from '../components/ItineraryButton.astro';
+import { highlights, foodSpots, nearbySpots, recommendedPlans } from '../data/attraction';
+---
+
+<BaseLayout title="行程リスト" description="青梅鉄道公園と周辺スポットをlocalStorageで端末内だけに保存できる行程リスト機能。" image="/images/park-renewal-2026.webp">
+  <section class="section-wrap py-16 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div>
+        <span class="rail-label">LOCAL PLAN</span>
+        <h1 class="mt-4 text-5xl font-black leading-tight tracking-[-0.06em] md:text-7xl">行きたい場所を、この端末だけに保存。</h1>
+        <p class="mt-5 text-lg leading-9 text-[#6f665e]">
+          気になる展示・周辺グルメ・散策スポットを追加できます。データはブラウザの localStorage に保存され、サーバーへ送信されません。
+        </p>
+      </div>
+      <div class="paper-card p-6 md:p-8">
+        <p class="text-xs font-black tracking-[0.18em] text-[#8b310e]">SAVED ITEMS</p>
+        <div class="mt-3 flex items-end justify-between gap-4">
+          <h2 class="text-4xl font-black"><span data-plan-count>0</span> 件</h2>
+          <div class="flex flex-wrap gap-2">
+            <button id="plan-export" type="button" class="focus-ring rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-black">TXT保存</button>
+            <button id="plan-clear" type="button" class="focus-ring rounded-full border border-black/10 bg-[#191816] px-4 py-2 text-sm font-black text-white">空にする</button>
+          </div>
+        </div>
+        <p class="mt-4 rounded-2xl bg-[#fff1e6] p-4 text-sm leading-7 text-[#8b310e]">
+          このリストは現在の端末・現在のブラウザ内だけに保存されます。別端末への同期、サーバー保存、会員機能はありません。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24">
+    <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+      <div>
+        <SectionHeading eyebrow="MY LIST" title="保存した行程" lead="追加した順番で表示されます。不要なものは削除できます。" />
+        <div id="plan-empty" class="paper-card p-6 text-sm leading-7 text-[#6f665e]">
+          まだ何も保存されていません。下の候補や各ページの「行程リストに追加」ボタンから追加してください。
+        </div>
+        <div id="plan-list" class="space-y-4"></div>
+      </div>
+      <aside class="paper-card p-6 md:p-8">
+        <h2 class="text-2xl font-black">おすすめ候補を追加</h2>
+        <div class="mt-6 space-y-4">
+          {recommendedPlans.map((plan) => (
+            <article class="rounded-2xl border border-black/10 bg-white/60 p-4">
+              <h3 class="font-black">{plan.title}</h3>
+              <p class="mt-2 text-sm leading-7 text-[#6f665e]">{plan.stops.join(' → ')}</p>
+              <div class="mt-3"><ItineraryButton id={plan.id} title={plan.title} category="モデルコース" note={plan.stops.join(' / ')} compact /></div>
+            </article>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-[#191816] py-16 text-white md:py-24">
+    <div class="section-wrap grid gap-6 md:grid-cols-3">
+      <div class="md:col-span-3">
+        <span class="rail-label !border-white/20 !bg-white/10 !text-[#f7b17f]">ADD MORE</span>
+        <h2 class="mt-4 text-4xl font-black tracking-[-0.05em] md:text-5xl">個別スポット</h2>
+      </div>
+      {[...highlights, ...foodSpots, ...nearbySpots].map((item) => (
+        <article class="rounded-[1.5rem] border border-white/10 bg-white/10 p-5">
+          <h3 class="text-xl font-black">{'name' in item ? item.name : item.title}</h3>
+          <p class="mt-3 text-sm leading-7 text-white/70">{'note' in item ? item.note : item.text}</p>
+          <div class="mt-4">
+            <ItineraryButton
+              id={item.id}
+              title={'name' in item ? item.name : item.title}
+              category={'name' in item ? '周辺スポット' : '展示車両'}
+              note={'note' in item ? item.note : item.text}
+              compact
+            />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

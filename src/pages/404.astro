@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="ページが見つかりません" description="指定されたページは見つかりませんでした。">
+  <section class="section-wrap py-24 text-center">
+    <span class="rail-label">404</span>
+    <h1 class="mt-6 text-5xl font-black tracking-[-0.06em] md:text-7xl">この線路の先にページはありません。</h1>
+    <p class="mx-auto mt-5 max-w-2xl text-lg leading-9 text-[#6f665e]">URLを確認するか、ホームからもう一度探してください。</p>
+    <a href="/" class="station-btn focus-ring mt-8">ホームへ戻る</a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ItineraryButton from '../components/ItineraryButton.astro';
+import { foodSpots } from '../data/attraction';
+---
+
+<BaseLayout title="周辺グルメ" description="青梅鉄道公園の前後に立ち寄りたい青梅駅周辺のカフェ、ランチ、軽食の考え方をまとめました。" image="/images/kuha-201-orange.webp">
+  <section class="section-wrap py-16 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div>
+        <span class="rail-label">FOOD</span>
+        <h1 class="mt-4 text-5xl font-black leading-tight tracking-[-0.06em] md:text-7xl">園内に食事店なし。青梅駅周辺で整える。</h1>
+        <p class="mt-5 text-lg leading-9 text-[#6f665e]">
+          青梅鉄道公園は展示を楽しむ施設です。食事は駅周辺のカフェやレストランと組み合わせるのが基本。子ども連れなら、飲み物だけは先に用意しておくと安心です。
+        </p>
+      </div>
+      <div class="image-frame aspect-[4/3]">
+        <img src="/images/kuha-201-orange.webp" alt="オレンジ色の201系車両展示" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24">
+    <SectionHeading eyebrow="RECOMMEND" title="周辺グルメリスト" lead="外部予約に頼らず、現地で組み合わせやすい候補として整理しました。営業時間・定休日は変更されることがあります。" />
+    <div class="grid gap-6 lg:grid-cols-3">
+      {foodSpots.map((spot) => (
+        <article class="paper-card p-6 md:p-7">
+          <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">{spot.area}</p>
+          <h2 class="mt-3 text-2xl font-black tracking-[-0.03em]">{spot.name}</h2>
+          <p class="mt-2 inline-flex rounded-full bg-[#fff1e6] px-3 py-1 text-xs font-black text-[#8b310e]">{spot.type}</p>
+          <p class="mt-4 text-sm leading-7 text-[#6f665e]">{spot.note}</p>
+          <p class="mt-4 rounded-2xl bg-white/70 p-4 text-sm leading-7 text-[#5d554e]">{spot.walk}</p>
+          <div class="mt-5">
+            <ItineraryButton id={spot.id} title={spot.name} category="周辺グルメ" note={spot.note} compact />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-[#191816] py-16 text-white md:py-24">
+    <div class="section-wrap grid gap-8 lg:grid-cols-[0.82fr_1.18fr]">
+      <div>
+        <span class="rail-label !border-white/20 !bg-white/10 !text-[#f7b17f]">FOOD PLAN</span>
+        <h2 class="mt-4 text-4xl font-black tracking-[-0.05em] md:text-5xl">食事を組み込むコツ</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        <article class="rounded-[1.5rem] border border-white/10 bg-white/10 p-5">
+          <h3 class="text-xl font-black">午前訪問</h3>
+          <p class="mt-3 text-sm leading-7 text-white/70">開園後に見学し、青梅駅周辺で早めのランチへ。混雑を避けやすい流れです。</p>
+        </article>
+        <article class="rounded-[1.5rem] border border-white/10 bg-white/10 p-5">
+          <h3 class="text-xl font-black">午後訪問</h3>
+          <p class="mt-3 text-sm leading-7 text-white/70">先に昼食を済ませてから公園へ。閉園時間が早めなので、到着時刻に注意。</p>
+        </article>
+        <article class="rounded-[1.5rem] border border-white/10 bg-white/10 p-5">
+          <h3 class="text-xl font-black">子ども連れ</h3>
+          <p class="mt-3 text-sm leading-7 text-white/70">園内の食事店はない前提で、飲み物・小さなおやつ・休憩時間を用意しておきましょう。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

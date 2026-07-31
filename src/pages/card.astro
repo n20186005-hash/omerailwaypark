@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+---
+
+<BaseLayout title="記念カード" description="写真・自撮り・アルバム画像を使い、ブラウザ内Canvasで青梅鉄道公園の記念カードを作成してダウンロードできます。" image="/images/shinkansen-0-series.webp">
+  <section class="section-wrap py-16 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+      <div>
+        <span class="rail-label">MEMORY CARD</span>
+        <h1 class="mt-4 text-5xl font-black leading-tight tracking-[-0.06em] md:text-7xl">旅の写真を、鉄道公園の一枚に。</h1>
+        <p class="mt-5 text-lg leading-9 text-[#6f665e]">
+          撮影した写真・自撮り・アルバム画像を選び、サイズとスタイルを選ぶだけ。写真、文字、完成画像はブラウザ内の Canvas で処理され、アップロードされません。
+        </p>
+        <div class="mt-6 rounded-[1.5rem] border border-[#e6541a]/20 bg-[#fff1e6] p-5 text-sm font-bold leading-7 text-[#8b310e]">
+          写真はお使いの端末にのみ保存されます。サーバー保存、会員登録、外部アップロードはありません。
+        </div>
+      </div>
+
+      <div class="paper-card p-4 md:p-6">
+        <canvas id="memory-card-canvas" class="mx-auto block max-h-[680px] w-full rounded-[1.4rem] bg-[#f7ead4] shadow-xl shadow-black/10" aria-label="記念カードのプレビュー"></canvas>
+        <p id="card-status" class="mt-4 text-sm leading-7 text-[#6f665e]" aria-live="polite">プレビューを準備しています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24">
+    <SectionHeading eyebrow="CREATE" title="カードを作成" lead="写真を選ばなくても、青梅鉄道公園らしい仮デザインで作成できます。" />
+    <div class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="paper-card p-6 md:p-8">
+        <h2 class="text-2xl font-black">写真を選ぶ</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">カメラ起動・自撮り・アルバム選択のいずれも、ファイルは端末内で読み込むだけです。</p>
+        <div class="mt-6 grid gap-3">
+          <label class="focus-within:ring-4 focus-within:ring-[#e6541a]/20 cursor-pointer rounded-2xl border border-black/10 bg-white/75 p-4 font-black">
+            写真 / アルバムから選ぶ
+            <input class="sr-only" type="file" accept="image/*" data-card-file />
+          </label>
+          <label class="focus-within:ring-4 focus-within:ring-[#e6541a]/20 cursor-pointer rounded-2xl border border-black/10 bg-white/75 p-4 font-black">
+            カメラで撮る
+            <input class="sr-only" type="file" accept="image/*" capture="environment" data-card-file />
+          </label>
+          <label class="focus-within:ring-4 focus-within:ring-[#e6541a]/20 cursor-pointer rounded-2xl border border-black/10 bg-white/75 p-4 font-black">
+            自撮りで撮る
+            <input class="sr-only" type="file" accept="image/*" capture="user" data-card-file />
+          </label>
+          <button id="card-reset-photo" type="button" class="focus-ring rounded-2xl border border-black/10 bg-[#fff1e6] p-4 text-left font-black text-[#8b310e]">写真を外す</button>
+        </div>
+      </div>
+
+      <div class="paper-card p-6 md:p-8">
+        <h2 class="text-2xl font-black">文字・サイズ・デザイン</h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <label class="block">
+            <span class="text-sm font-black">カードのタイトル</span>
+            <input id="card-title" class="input-rail mt-2" type="text" value="青梅鉄道公園" maxlength="28" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-black">日付・メモ</span>
+            <input id="card-date" class="input-rail mt-2" type="text" maxlength="28" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-black">サイズ</span>
+            <select id="card-size" class="input-rail mt-2">
+              <option value="square">1:1</option>
+              <option value="postcard">はがき縦版</option>
+              <option value="story">9:16</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="text-sm font-black">スタイル</span>
+            <select id="card-style" class="input-rail mt-2">
+              <option value="classic">中央線オレンジ</option>
+              <option value="blueprint">0系ブルー</option>
+              <option value="mono">昭和モノクロ</option>
+            </select>
+          </label>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button id="card-download" type="button" class="station-btn focus-ring">PNGで保存</button>
+          <a href="/itinerary/" class="station-btn secondary focus-ring">行程リストへ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#191816] py-16 text-white md:py-24">
+    <div class="section-wrap grid gap-6 md:grid-cols-3">
+      <div class="md:col-span-3">
+        <span class="rail-label !border-white/20 !bg-white/10 !text-[#f7b17f]">PRIVACY</span>
+        <h2 class="mt-4 text-4xl font-black tracking-[-0.05em] md:text-5xl">この機能の仕組み</h2>
+      </div>
+      <article class="rounded-[1.5rem] border border-white/10 bg-white/10 p-6">
+        <h3 class="text-xl font-black">写真はアップロードしません</h3>
+        <p class="mt-3 text-sm leading-7 text-white/70">ファイルはブラウザが端末内で読み込み、Canvas に描画します。</p>
+      </article>
+      <article class="rounded-[1.5rem] border border-white/10 bg-white/10 p-6">
+        <h3 class="text-xl font-black">完成画像も端末保存</h3>
+        <p class="mt-3 text-sm leading-7 text-white/70">PNG の生成・保存はブラウザ内で実行され、サーバーへ送信されません。</p>
+      </article>
+      <article class="rounded-[1.5rem] border border-white/10 bg-white/10 p-6">
+        <h3 class="text-xl font-black">ログインなし</h3>
+        <p class="mt-3 text-sm leading-7 text-white/70">会員登録、データベース、CMS を使わない静的サイト設計です。</p>
+      </article>
+    </div>
+  </section>
+  <script>
+    import '../scripts/card';
+  </script>
+</BaseLayout>

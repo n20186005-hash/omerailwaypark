@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ItineraryButton from '../components/ItineraryButton.astro';
+import { attraction } from '../data/attraction';
+---
+
+<BaseLayout title="入園料・費用・おすすめ時間" description="青梅鉄道公園の入園料金、支払い前の確認、ベストシーズン、推奨滞在時間をまとめました。" image="/images/d51-steam.webp">
+  <section class="section-wrap py-16 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div>
+        <span class="rail-label">TICKETS</span>
+        <h1 class="mt-4 text-5xl font-black leading-tight tracking-[-0.06em] md:text-7xl">料金はシンプル。時間は少し余裕を。</h1>
+        <p class="mt-5 text-lg leading-9 text-[#6f665e]">
+          入園料は年齢別。園内は展示を見て回るだけなら約1時間、写真や休憩、体験展示まで楽しむなら1.5〜2時間を見ておくのがおすすめです。
+        </p>
+        <div class="mt-8">
+          <ItineraryButton id="ticket-check" title="料金を出発前に確認" category="準備" note="大人500円、小学生200円、3歳以上〜未就学児100円を目安にする。" />
+        </div>
+      </div>
+      <div class="paper-card p-6 md:p-8">
+        <p class="text-xs font-black tracking-[0.18em] text-[#8b310e]">ADMISSION</p>
+        <h2 class="mt-3 text-3xl font-black">入園料 / 費用</h2>
+        <div class="mt-6 space-y-4">
+          {attraction.admission.map((ticket) => (
+            <div class="ticket-stub flex items-center justify-between gap-4 p-5">
+              <span class="text-lg font-black">{ticket.label}</span>
+              <span class="text-2xl font-black text-[#e6541a]">{ticket.price}</span>
+            </div>
+          ))}
+        </div>
+        <p class="mt-5 text-sm leading-7 text-[#6f665e]">チケット販売方法・料金は変わる場合があります。団体利用や臨時イベント日は、出発前に最新案内を確認してください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24">
+    <SectionHeading eyebrow="BEST TIME" title="おすすめの時間帯 / 滞在時間" lead="館内外の展示を快適に見るなら、天候と坂道を考えた時間選びが大切です。" />
+    <div class="grid gap-5 md:grid-cols-3">
+      <article class="paper-card p-6">
+        <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">おすすめ時間帯</p>
+        <h2 class="mt-3 text-2xl font-black">午前〜昼過ぎ</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">開園後の早い時間は写真が撮りやすく、午後の予定にもつなげやすい時間帯です。</p>
+      </article>
+      <article class="paper-card p-6">
+        <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">滞在時間</p>
+        <h2 class="mt-3 text-2xl font-black">1〜2時間</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">展示中心なら約1時間。子ども連れ、写真撮影、休憩込みなら1.5〜2時間が目安です。</p>
+      </article>
+      <article class="paper-card p-6">
+        <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">季節</p>
+        <h2 class="mt-3 text-2xl font-black">春・秋が歩きやすい</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">坂道があるため、真夏は水分補給、雨の日は滑りにくい靴を用意すると安心です。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bg-[#191816] py-16 text-white md:py-24">
+    <div class="section-wrap grid gap-8 md:grid-cols-2">
+      <div>
+        <span class="rail-label !border-white/20 !bg-white/10 !text-[#f7b17f]">CHECKLIST</span>
+        <h2 class="mt-4 text-4xl font-black tracking-[-0.05em] md:text-5xl">持っていくと便利</h2>
+      </div>
+      <ul class="grid gap-3 text-sm leading-7 text-white/75 sm:grid-cols-2">
+        <li class="rounded-2xl border border-white/10 bg-white/10 p-4">歩きやすい靴</li>
+        <li class="rounded-2xl border border-white/10 bg-white/10 p-4">飲み物・軽食</li>
+        <li class="rounded-2xl border border-white/10 bg-white/10 p-4">子ども用の雨具</li>
+        <li class="rounded-2xl border border-white/10 bg-white/10 p-4">写真撮影用の空き容量</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

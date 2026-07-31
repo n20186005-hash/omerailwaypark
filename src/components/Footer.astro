@@ -1,0 +1,39 @@
+---
+import { navItems, attraction } from '../data/attraction';
+---
+
+<footer class="mt-24 border-t border-black/10 bg-[#191816] text-[#fff9ef]">
+  <div class="section-wrap grid gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr_0.9fr]">
+    <div>
+      <p class="text-sm font-black tracking-[0.2em] text-[#f7b17f]">OME RAILWAY PARK GUIDE</p>
+      <h2 class="mt-3 text-2xl font-black">青梅の坂の上で、鉄道の記憶を歩く。</h2>
+      <p class="mt-4 max-w-xl text-sm leading-7 text-white/70">
+        実物車両、青梅の街歩き、周辺カフェ、記念カードづくりまで。訪問前と当日のどちらでも使いやすいように、必要な情報を一つにまとめた非公式ガイドです。
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-black tracking-[0.16em] text-[#f7b17f]">ページ</h3>
+      <div class="mt-4 grid grid-cols-2 gap-2 text-sm">
+        {navItems.map((item) => <a href={item.href} class="rounded-full px-3 py-2 text-white/70 transition hover:bg-white/10 hover:text-white">{item.label}</a>)}
+        <a href="/credits/" class="rounded-full px-3 py-2 text-white/70 transition hover:bg-white/10 hover:text-white">写真クレジット</a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-sm font-black tracking-[0.16em] text-[#f7b17f]">確認メモ</h3>
+      <dl class="mt-4 space-y-3 text-sm text-white/70">
+        <div class="flex justify-between gap-4 border-b border-white/10 pb-2">
+          <dt>住所</dt>
+          <dd class="text-right">{attraction.address.formatted}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="section-wrap flex flex-col gap-3 py-5 text-xs leading-6 text-white/60 md:flex-row md:items-center md:justify-between">
+      <p>このサイトは青梅鉄道公園・JR東日本・青梅市等とは関係のない非公式ガイドです。最新情報は公式発表・現地掲示をご確認ください。</p>
+      <p>写真・行程リスト・記念カードの処理は端末内で完結します。</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import InfoPill from '../components/InfoPill.astro';
+import ItineraryButton from '../components/ItineraryButton.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import { attraction, highlights, foodSpots, nearbySpots, recommendedPlans, faqs } from '../data/attraction';
+import { faqJsonLd } from '../data/schema';
+---
+
+<BaseLayout title="ホーム" description="青梅鉄道公園の見どころ、料金、交通、周辺グルメ、行程リスト、記念カード作成をまとめた日本語の非公式ガイド。" structuredData={faqJsonLd}>
+  <section class="rail-pattern relative min-h-[calc(100vh-72px)] overflow-hidden py-12 md:py-20">
+    <div class="section-wrap relative grid items-center gap-10 lg:grid-cols-[1.03fr_0.97fr]">
+      <div>
+        <span class="rail-label">2026年リニューアル対応ガイド</span>
+        <h1 class="mt-5 text-5xl font-black leading-[0.96] tracking-[-0.07em] text-[#191816] md:text-7xl lg:text-8xl">
+          青梅の坂の上で、<br />鉄道の記憶に会う。
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-9 text-[#5d554e]">
+          {attraction.summary} 青梅駅から歩いて向かう小さな旅の計画を、料金・交通・周辺散策まで一つにまとめました。
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="station-btn focus-ring" href="/access/">アクセスを見る</a>
+          <a class="station-btn secondary focus-ring" href="/card/">記念カードを作る</a>
+        </div>
+        <div class="mt-8 grid gap-3 sm:grid-cols-3">
+          <InfoPill label="営業時間" value={attraction.openingHoursText} />
+          <InfoPill label="休園日" value={attraction.closedText} tone="blue" />
+          <InfoPill label="最寄り" value="JR青梅駅 徒歩約15分" tone="dark" />
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="image-frame aspect-[4/5] md:aspect-[5/4] lg:aspect-[4/5]">
+          <img src="/images/park-renewal-2026.webp" alt="リニューアル後の青梅鉄道公園に展示された車両" loading="eager" />
+        </div>
+        <div class="ticket-stub absolute -bottom-6 left-4 right-4 p-5 md:left-auto md:right-[-1rem] md:w-[340px]">
+          <p class="text-xs font-black tracking-[0.18em] text-[#8b310e]">TODAY'S BOARDING NOTE</p>
+          <p class="mt-2 text-xl font-black">おすすめ滞在：1〜2時間</p>
+          <p class="mt-2 text-sm leading-6 text-[#6f665e]">展示車両だけなら約1時間。写真・休憩・体験展示まで楽しむなら余裕を持って。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap py-16 md:py-24">
+    <SectionHeading eyebrow="HIGHLIGHTS" title="まず見たい展示車両" lead="屋外で実物車両を見比べられるのが青梅鉄道公園の魅力。写真を撮るだけでなく、車輪や連結器、車体の色まで観察してみてください。" />
+    <div class="grid gap-6 lg:grid-cols-3">
+      {highlights.map((item) => (
+        <article class="paper-card overflow-hidden">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src={item.image} alt={item.title} class="h-full w-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-black tracking-[-0.03em]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-7 text-[#6f665e]">{item.text}</p>
+            <div class="mt-5">
+              <ItineraryButton id={item.id} title={item.title} category="展示車両" note={item.text} compact />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-[#191816] py-16 text-white md:py-24">
+    <div class="section-wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+      <div>
+        <span class="rail-label !border-white/20 !bg-white/10 !text-[#f7b17f]">VISIT BASICS</span>
+        <h2 class="mt-4 text-4xl font-black leading-tight tracking-[-0.05em] md:text-6xl">訪問前の要点</h2>
+        <p class="mt-5 leading-8 text-white/70">
+          最新の営業状況は変わることがあります。ここでは、出発前に押さえたい基本だけを絞って確認できます。
+        </p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-[1.5rem] border border-white/10 bg-white/10 p-6">
+          <p class="text-sm font-black tracking-[0.18em] text-[#f7b17f]">料金</p>
+          <ul class="mt-4 space-y-3 text-lg font-black">
+            {attraction.admission.map((ticket) => <li class="flex justify-between gap-4 border-b border-white/10 pb-2"><span>{ticket.label}</span><span>{ticket.price}</span></li>)}
+          </ul>
+          <a href="/tickets/" class="mt-5 inline-flex text-sm font-black text-[#f7b17f]">詳しく見る →</a>
+        </div>
+        <div class="rounded-[1.5rem] border border-white/10 bg-white/10 p-6">
+          <p class="text-sm font-black tracking-[0.18em] text-[#f7b17f]">駐車場</p>
+          <p class="mt-4 text-lg font-black">専用駐車場なし</p>
+          <p class="mt-3 text-sm leading-7 text-white/70">公共交通が基本。車の場合は周辺駐車場と満車時の代替を確認してから向かうと安心です。</p>
+          <a href="/access/#parking" class="mt-5 inline-flex text-sm font-black text-[#f7b17f]">駐車情報 →</a>
+        </div>
+        <div class="rounded-[1.5rem] border border-white/10 bg-white/10 p-6 sm:col-span-2">
+          <p class="text-sm font-black tracking-[0.18em] text-[#f7b17f]">プライバシー機能</p>
+          <p class="mt-4 text-lg font-black">行程リスト・記念カードは端末内だけで完結</p>
+          <p class="mt-3 text-sm leading-7 text-white/70">localStorage と Canvas を使い、サーバーへ保存しません。写真はお使いの端末にのみ保存されます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap py-16 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
+      <div>
+        <SectionHeading eyebrow="ACCESS MAP" title="地図と坂道のイメージ" lead="青梅駅から徒歩約15分。公園は坂の上にあるため、夏・雨の日・ベビーカー利用時は余裕を持った計画がおすすめです。" />
+        <a class="station-btn focus-ring" href="/access/">アクセス詳細を見る</a>
+      </div>
+      <MapEmbed />
+    </div>
+  </section>
+
+  <section class="section-wrap py-16 md:py-24">
+    <SectionHeading eyebrow="FOOD & WALK" title="食事と周辺散策を組み合わせる" lead="園内に食事店はないため、青梅駅周辺のカフェやレトロな街歩きとセットにすると、半日でも満足度が上がります。" />
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="paper-card p-6 md:p-8">
+        <h3 class="text-2xl font-black">周辺グルメ</h3>
+        <div class="mt-6 space-y-5">
+          {foodSpots.slice(0, 2).map((spot) => (
+            <article class="rounded-2xl border border-black/10 bg-white/60 p-5">
+              <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">{spot.type}</p>
+              <h4 class="mt-2 text-xl font-black">{spot.name}</h4>
+              <p class="mt-2 text-sm leading-7 text-[#6f665e]">{spot.note}</p>
+              <div class="mt-4"><ItineraryButton id={spot.id} title={spot.name} category="周辺グルメ" note={spot.note} compact /></div>
+            </article>
+          ))}
+        </div>
+        <a href="/food/" class="mt-6 inline-flex text-sm font-black text-[#e6541a]">もっと見る →</a>
+      </div>
+      <div class="paper-card p-6 md:p-8">
+        <h3 class="text-2xl font-black">周辺スポット</h3>
+        <div class="mt-6 space-y-5">
+          {nearbySpots.slice(0, 2).map((spot) => (
+            <article class="rounded-2xl border border-black/10 bg-white/60 p-5">
+              <p class="text-xs font-black tracking-[0.16em] text-[#0b4a78]">{spot.type}</p>
+              <h4 class="mt-2 text-xl font-black">{spot.name}</h4>
+              <p class="mt-2 text-sm leading-7 text-[#6f665e]">{spot.note}</p>
+              <div class="mt-4"><ItineraryButton id={spot.id} title={spot.name} category="周辺スポット" note={spot.note} compact /></div>
+            </article>
+          ))}
+        </div>
+        <a href="/nearby/" class="mt-6 inline-flex text-sm font-black text-[#e6541a]">もっと見る →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap py-16 md:py-24">
+    <SectionHeading eyebrow="READY TO PLAN" title="行程を端末に保存する" lead="気になる展示・カフェ・周辺スポットを追加すると、この端末のブラウザ内にだけ保存されます。ログインもアップロードもありません。" />
+    <div class="grid gap-5 lg:grid-cols-3">
+      {recommendedPlans.map((plan) => (
+        <article class="ticket-stub p-6">
+          <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">MODEL PLAN</p>
+          <h3 class="mt-3 text-2xl font-black">{plan.title}</h3>
+          <ol class="mt-4 space-y-2 text-sm leading-7 text-[#6f665e]">
+            {plan.stops.map((stop) => <li>・{stop}</li>)}
+          </ol>
+          <div class="mt-5"><ItineraryButton id={plan.id} title={plan.title} category="モデルコース" note={plan.stops.join(' / ')} compact /></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-wrap py-16 md:py-24">
+    <SectionHeading eyebrow="FAQ" title="よくある質問" lead="出発前に迷いやすいポイントをまとめました。" />
+    <div class="grid gap-4 lg:grid-cols-2">
+      {faqs.slice(0, 6).map((faq) => (
+        <details class="paper-card p-5">
+          <summary class="cursor-pointer text-lg font-black">{faq.question}</summary>
+          <p class="mt-3 text-sm leading-7 text-[#6f665e]">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

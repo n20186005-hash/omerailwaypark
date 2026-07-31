@@ -1,0 +1,58 @@
+---
+import { navItems } from '../data/attraction';
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? currentPath === '/' : currentPath.startsWith(href));
+---
+
+<header class="sticky top-0 z-50 border-b border-black/10 bg-[#fff9ef]/90 backdrop-blur-xl">
+  <div class="section-wrap flex items-center justify-between py-3">
+    <a href="/" class="focus-ring group flex items-center gap-3 rounded-full" aria-label="青梅鉄道公園ガイド ホーム">
+      <span class="grid h-11 w-11 place-items-center rounded-full bg-[#191816] text-sm font-black text-white shadow-lg shadow-black/15">青梅</span>
+      <span class="leading-tight">
+        <span class="block text-sm font-black tracking-[0.18em] text-[#191816]">青梅鉄道公園</span>
+        <span class="block text-[11px] font-bold tracking-[0.18em] text-[#8b310e]">UNOFFICIAL GUIDE</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="メインナビゲーション">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'focus-ring rounded-full px-3.5 py-2 text-sm font-bold transition hover:bg-white hover:text-[#e6541a]',
+            isActive(item.href) ? 'bg-[#191816] text-white hover:bg-[#191816] hover:text-white' : 'text-[#3b342e]',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <button
+      type="button"
+      class="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white text-[#191816] lg:hidden"
+      id="menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span class="sr-only">メニューを開く</span>
+      <span aria-hidden="true" class="text-xl">☰</span>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" class="section-wrap hidden pb-4 lg:hidden" aria-label="モバイルナビゲーション">
+    <div class="grid grid-cols-2 gap-2 rounded-3xl border border-black/10 bg-white p-3 shadow-xl shadow-black/5">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            'focus-ring rounded-2xl px-3 py-2 text-sm font-bold',
+            isActive(item.href) ? 'bg-[#191816] text-white' : 'bg-[#fff9ef] text-[#3b342e]',
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>

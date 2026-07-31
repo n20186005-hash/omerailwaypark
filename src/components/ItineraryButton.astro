@@ -1,0 +1,27 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  category?: string;
+  note?: string;
+  label?: string;
+  compact?: boolean;
+}
+const { id, title, category = '青梅鉄道公園', note = '', label = '行程リストに追加', compact = false } = Astro.props;
+---
+
+<button
+  type="button"
+  data-plan-button
+  data-plan-id={id}
+  data-plan-title={title}
+  data-plan-category={category}
+  data-plan-note={note}
+  class:list={[
+    'focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-black/10 font-black transition hover:-translate-y-0.5',
+    compact ? 'bg-white px-3 py-2 text-xs text-[#191816]' : 'bg-[#191816] px-4 py-2.5 text-sm text-white shadow-lg shadow-black/10',
+  ]}
+>
+  <span aria-hidden="true">＋</span>
+  <span data-plan-label>{label}</span>
+</button>

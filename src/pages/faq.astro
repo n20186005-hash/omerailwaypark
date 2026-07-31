@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { faqs } from '../data/attraction';
+import { faqJsonLd } from '../data/schema';
+---
+
+<BaseLayout title="FAQ・よくある質問" description="青梅鉄道公園の営業時間、料金、アクセス、駐車場、園内食事、記念カード機能についてのFAQ。" structuredData={faqJsonLd} image="/images/d51-steam.webp">
+  <section class="section-wrap py-16 md:py-24">
+    <div class="max-w-4xl">
+      <span class="rail-label">FAQ</span>
+      <h1 class="mt-4 text-5xl font-black leading-tight tracking-[-0.06em] md:text-7xl">よくある質問</h1>
+      <p class="mt-5 text-lg leading-9 text-[#6f665e]">訪問前に確認したい営業時間、料金、交通、駐車場、食事、サイト機能についてまとめました。</p>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24">
+    <SectionHeading eyebrow="QUESTIONS" title="FAQ・よくある質問" lead="回答は訪問計画の目安です。臨時変更やイベント日は公式発表・現地表示を優先してください。" />
+    <div class="space-y-4">
+      {faqs.map((faq) => (
+        <details class="paper-card p-6 md:p-8">
+          <summary class="cursor-pointer text-xl font-black tracking-[-0.02em]">{faq.question}</summary>
+          <p class="mt-4 text-sm leading-8 text-[#6f665e]">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

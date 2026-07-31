@@ -1,0 +1,18 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  tone?: 'orange' | 'blue' | 'dark';
+}
+const { label, value, tone = 'orange' } = Astro.props;
+const colors = {
+  orange: 'bg-[#fff1e6] text-[#8b310e] border-[#e6541a]/25',
+  blue: 'bg-[#e8f2f7] text-[#0b4a78] border-[#0b4a78]/25',
+  dark: 'bg-[#191816] text-white border-black/20',
+};
+---
+
+<div class:list={['rounded-2xl border px-4 py-3', colors[tone]]}>
+  <p class="text-xs font-black tracking-[0.16em] opacity-70">{label}</p>
+  <p class="mt-1 text-lg font-black">{value}</p>
+</div>
