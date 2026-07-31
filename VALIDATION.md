@@ -1,0 +1,23 @@
+# Requirement Checklist
+
+- [x] Astro + Tailwind CSS + TypeScript
+- [x] pnpm with `latest` dependencies in `package.json`
+- [x] Cloudflare Worker deployment via `wrangler.jsonc`
+- [x] No database, login, or CMS
+- [x] GA4 code: `G-HXM22WWPKP`
+- [x] Japanese-only local-language site
+- [x] Multi-page site
+- [x] Footer unofficial disclaimer
+- [x] Real photos bundled locally under `public/images`
+- [x] TouristAttraction / LocalBusiness JSON-LD
+- [x] FAQ section + FAQPage JSON-LD
+- [x] 周辺グルメ section/page
+- [x]アクセス詳細 section/page
+- [x] 周辺スポット section/page
+- [x] 入園料 / 費用 section/page
+- [x] 駐車情報 section/page
+- [x] おすすめ時間帯 / 滞在時間 section/page
+- [x] 行程リスト using localStorage only
+- [x] 記念カード using browser-local Canvas only
+- [x] Card sizes: 1:1 / はがき縦版 / 9:16
+- [x] Google Maps iframe language/region changed to `ja` / `jp`
