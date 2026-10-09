@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { attraction } from '../data/attraction';
+---
+
+<BaseLayout title="青梅鉄道公園のリニューアル（2026年）｜新車両と変更点" description="青梅鉄道公園は2026年3月21日にリニューアルオープンしました。新たに201系やED60などが追加された展示の変更点を、JR東日本の発表に基づいて解説します。" image="/images/park-renewal-2026.webp">
+  <section class="section-wrap py-16 md:py-24">
+    <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div>
+        <span class="rail-label">RENEWAL 2026</span>
+        <h1 class="mt-4 text-5xl font-black leading-tight tracking-[-0.06em] md:text-7xl">2026年のリニューアル</h1>
+        <p class="mt-5 text-lg leading-9 text-[#6f665e]">
+          青梅鉄道公園は2026年3月21日にリニューアルオープンしました。展示の刷新にあわせて、新しい車両が追加されています。訪問前に、変更点をざっと押さえておくと現地がより楽しめます。
+        </p>
+        <a href={attraction.officialUrl} class="station-btn focus-ring mt-8" target="_blank" rel="noopener">JR東日本 公式情報を見る</a>
+      </div>
+      <div class="image-frame aspect-[4/3]">
+        <img src="/images/park-renewal-2026.webp" alt="リニューアル後の青梅鉄道公園の展示" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24">
+    <SectionHeading eyebrow="WHAT'S NEW" title="主な変更点" lead="JR東日本の発表をもとに、オープン時に確認された主な変更をまとめました。最新状況は公式案内をご確認ください。" />
+    <div class="grid gap-5 md:grid-cols-2">
+      <article class="paper-card p-6 md:p-8">
+        <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">再オープン</p>
+        <h2 class="mt-3 text-2xl font-black">2026年3月21日</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">改装・展示替えを経て、2026年3月21日にリニューアルオープンしました。</p>
+      </article>
+      <article class="paper-card p-6 md:p-8">
+        <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">新規追加車両</p>
+        <h2 class="mt-3 text-2xl font-black">201系・ED60 など</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">リニューアルにあわせて、201系（クハ201形）やED60形電気機関車などが新たに展示に加わりました。詳しくは「展示車両」ページもご覧ください。</p>
+      </article>
+      <article class="paper-card p-6 md:p-8 md:col-span-2">
+        <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">展示・施設の調整</p>
+        <h2 class="mt-3 text-2xl font-black">既存展示の整理・配置変更</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">従来の車両展示に加え、デジタル展示や体験展示の整備が進められています。区画や動線は時期により変わるため、現地案内を確認しながら回ると安心です。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bg-[#191816] py-16 text-white md:py-24">
+    <div class="section-wrap grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <span class="rail-label !border-white/20 !bg-white/10 !text-[#f7b17f]">RELATED</span>
+        <h2 class="mt-4 text-4xl font-black tracking-[-0.05em] md:text-5xl">あわせて見る</h2>
+        <p class="mt-4 text-base leading-8 text-white/70 md:text-lg">リニューアルで増えた車両の詳細や、訪問前の写真イメージも用意しています。</p>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <a href="/exhibits/" class="rounded-[1.5rem] border border-white/10 bg-white/10 p-6 transition hover:-translate-y-0.5">
+          <h3 class="text-xl font-black">展示車両を見る</h3>
+          <p class="mt-3 text-sm leading-7 text-white/70">0系・D51・ED16・201系など、園内で見られる車両をまとめています。</p>
+        </a>
+        <a href="/photos/" class="rounded-[1.5rem] border border-white/10 bg-white/10 p-6 transition hover:-translate-y-0.5">
+          <h3 class="text-xl font-black">写真で巡る</h3>
+          <p class="mt-3 text-sm leading-7 text-white/70">クレジット付きの実写写真で、訪問前のイメージをつかめます。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

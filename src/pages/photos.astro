@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+
+const photos = [
+  {
+    file: '/images/shinkansen-0-series.webp',
+    title: '0系新幹線',
+    caption: '園内の屋外展示エリアで見られる、新幹線の原点となった車両。先頭形状と車体の青い帯が特徴です。',
+    credit: 'Saigen Jiro / CC0 1.0 / Wikimedia Commons',
+  },
+  {
+    file: '/images/d51-steam.webp',
+    title: 'D51 452（蒸気機関車）',
+    caption: '黒い車体と大きな動輪が特徴の蒸気機関車。配管や車輪の細部まで観察できます。',
+    credit: 'Saigen Jiro / CC0 1.0 / Wikimedia Commons',
+  },
+  {
+    file: '/images/ed16-electric.webp',
+    title: 'ED16 1（電気機関車）',
+    caption: '中央線・青梅線の電化時代を支えた直流電気機関車。屋外展示でその姿を間近に見られます。',
+    credit: 'Saigen Jiro / CC0 1.0 / Wikimedia Commons',
+  },
+  {
+    file: '/images/kuha-201-orange.webp',
+    title: '201系 クハ201形',
+    caption: '2026年のリニューアルで新たに展示に加わった車両。オレンジバーミリオン（朱色）の先頭車です。',
+    credit: 'Suikotei / CC BY 4.0 / Wikimedia Commons',
+  },
+  {
+    file: '/images/park-renewal-2026.webp',
+    title: 'リニューアル後の園内',
+    caption: '2026年の改装・展示替えを経た園内の様子。配置や動線は時期により変わる場合があります。',
+    credit: 'Suikotei / CC BY 4.0 / Wikimedia Commons',
+  },
+];
+---
+
+<BaseLayout title="青梅鉄道公園の写真｜展示車両と風景" description="青梅鉄道公園の展示車両（0系・D51・ED16・201系）とリニューアル後の園内の写真を、クレジット付きで紹介します。" image="/images/park-renewal-2026.webp">
+  <section class="section-wrap py-16 md:py-24">
+    <div class="max-w-4xl">
+      <span class="rail-label">PHOTOS</span>
+      <h1 class="mt-4 text-5xl font-black leading-tight tracking-[-0.06em] md:text-7xl">写真で巡る青梅鉄道公園</h1>
+      <p class="mt-5 text-lg leading-9 text-[#6f665e]">
+        訪問前のイメージづくりに。すべての写真は公開ライセンスの実写写真で、プロジェクト内に保存して使用しています。撮影時期や展示位置により異なる場合があります。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24">
+    <SectionHeading eyebrow="GALLERY" title="展示車両と園内の写真" lead="車両名・表示位置の目安・撮影の注記を添えています。詳しい出典は写真クレジットページもご覧ください。" />
+    <div class="grid gap-6 md:grid-cols-2">
+      {photos.map((photo) => (
+        <figure class="paper-card overflow-hidden">
+          <div class="aspect-[4/3] overflow-hidden bg-[#ddd]">
+            <img src={photo.file} alt={photo.title} class="h-full w-full object-cover" loading="lazy" />
+          </div>
+          <figcaption class="p-6">
+            <h2 class="text-2xl font-black tracking-[-0.03em]">{photo.title}</h2>
+            <p class="mt-3 text-sm leading-7 text-[#6f665e]">{photo.caption}</p>
+            <p class="mt-4 rounded-2xl bg-white/70 p-3 text-xs leading-6 text-[#5d554e]">出典：{photo.credit}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-[#191816] py-16 text-white md:py-24">
+    <div class="section-wrap grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+      <div>
+        <span class="rail-label !border-white/20 !bg-white/10 !text-[#f7b17f]">CREDITS</span>
+        <h2 class="mt-4 text-4xl font-black tracking-[-0.05em] md:text-5xl">写真の出典</h2>
+        <p class="mt-4 text-base leading-8 text-white/70 md:text-lg">使用画像のライセンスと出典は「写真クレジット」ページにまとめています。</p>
+      </div>
+      <div class="grid place-items-start">
+        <a href="/credits/" class="rounded-[1.5rem] border border-white/10 bg-white/10 px-6 py-4 text-lg font-black transition hover:-translate-y-0.5">写真クレジットを見る</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

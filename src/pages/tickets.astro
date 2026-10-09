@@ -2,20 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ItineraryButton from '../components/ItineraryButton.astro';
-import { attraction } from '../data/attraction';
+import { attraction, ticketInfo } from '../data/attraction';
 ---
 
-<BaseLayout title="入園料・費用・おすすめ時間" description="青梅鉄道公園の入園料金、支払い前の確認、ベストシーズン、推奨滞在時間をまとめました。" image="/images/d51-steam.webp">
+<BaseLayout title="青梅鉄道公園の入園料・チケット｜料金・割引・購入方法" description="青梅鉄道公園の入園料（大人500円・小学生200円・未就学児100円・2歳以下無料）、障害者割引、支払い方法、JRE MALLオンライン購入、列車シミュレータの費用を解説。" image="/images/d51-steam.webp">
   <section class="section-wrap py-16 md:py-24">
     <div class="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
       <div>
         <span class="rail-label">TICKETS</span>
-        <h1 class="mt-4 text-5xl font-black leading-tight tracking-[-0.06em] md:text-7xl">料金はシンプル。時間は少し余裕を。</h1>
+        <h1 class="mt-4 text-5xl font-black leading-tight tracking-[-0.06em] md:text-7xl">入園料とチケット</h1>
         <p class="mt-5 text-lg leading-9 text-[#6f665e]">
           入園料は年齢別。園内は展示を見て回るだけなら約1時間、写真や休憩、体験展示まで楽しむなら1.5〜2時間を見ておくのがおすすめです。
         </p>
         <div class="mt-8">
-          <ItineraryButton id="ticket-check" title="料金を出発前に確認" category="準備" note="大人500円、小学生200円、3歳以上〜未就学児100円を目安にする。" />
+          <ItineraryButton id="ticket-check" title="料金を出発前に確認" category="準備" note="大人500円、小学生200円、3歳以上〜未就学児100円、2歳以下無料を目安にする。" />
         </div>
       </div>
       <div class="paper-card p-6 md:p-8">
@@ -29,7 +29,7 @@ import { attraction } from '../data/attraction';
             </div>
           ))}
         </div>
-        <p class="mt-5 text-sm leading-7 text-[#6f665e]">チケット販売方法・料金は変わる場合があります。団体利用や臨時イベント日は、出発前に最新案内を確認してください。</p>
+        <p class="mt-5 text-sm leading-7 text-[#6f665e]">チケット販売方法・料金は変わる場合があります。団体利用や臨時イベント日は、出発前に<a href={attraction.officialUrl} class="font-black text-[#0b4a78] underline" target="_blank" rel="noopener">公式案内</a>を確認してください。</p>
       </div>
     </div>
   </section>
@@ -52,6 +52,41 @@ import { attraction } from '../data/attraction';
         <h2 class="mt-3 text-2xl font-black">春・秋が歩きやすい</h2>
         <p class="mt-3 text-sm leading-7 text-[#6f665e]">坂道があるため、真夏は水分補給、雨の日は滑りにくい靴を用意すると安心です。</p>
       </article>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24">
+    <SectionHeading eyebrow="BUY & DISCOUNT" title="購入・割引・支払い" lead="券種のほか、割引や購入方法、体験展示についても押さえておくと当日スムーズです。" />
+    <div class="grid gap-5 md:grid-cols-2">
+      <article class="paper-card p-6 md:p-8">
+        <h2 class="text-xl font-black">障害者割引</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">{ticketInfo.disability}</p>
+      </article>
+      <article class="paper-card p-6 md:p-8">
+        <h2 class="text-xl font-black">支払い方法</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">{ticketInfo.payment}</p>
+      </article>
+      <article class="paper-card p-6 md:p-8">
+        <h2 class="text-xl font-black">オンライン購入（JRE MALL）</h2>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">{ticketInfo.online}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24">
+    <SectionHeading eyebrow="SIMULATOR" title="列車シミュレータ" lead="運転体験ができる人気の有料体験。予約制のため、計画に入れる場合は事前確認を。" />
+    <div class="rounded-[1.5rem] border border-[#0b4a78]/20 bg-[#e8f2f7] p-6 md:p-8">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <p class="text-xs font-black tracking-[0.16em] text-[#0b4a78]">費用</p>
+          <p class="mt-2 text-2xl font-black">{ticketInfo.simulator.price}</p>
+        </div>
+        <div>
+          <p class="text-xs font-black tracking-[0.16em] text-[#0b4a78]">時間</p>
+          <p class="mt-2 text-lg font-black">{ticketInfo.simulator.duration}</p>
+        </div>
+      </div>
+      <p class="mt-4 text-sm leading-7 text-[#3b342e]">{ticketInfo.simulator.note}</p>
     </div>
   </section>
 

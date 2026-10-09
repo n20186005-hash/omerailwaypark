@@ -8,14 +8,15 @@ import { attraction, highlights, foodSpots, nearbySpots, recommendedPlans, faqs 
 import { faqJsonLd } from '../data/schema';
 ---
 
-<BaseLayout title="ホーム" description="青梅鉄道公園の見どころ、料金、交通、周辺グルメ、行程リスト、記念カード作成をまとめた日本語の非公式ガイド。" structuredData={faqJsonLd}>
+<BaseLayout title="青梅鉄道公園ガイド｜2026年リニューアル・料金・営業時間・アクセス" description="青梅鉄道公園の2026年最新ガイド。リニューアル後の展示車両、入園料、営業時間、駐車場、青梅駅からのアクセス、周辺ランチを紹介。子連れのお出かけにも役立つ非公式ガイドです。" structuredData={faqJsonLd}>
   <section class="rail-pattern relative min-h-[calc(100vh-72px)] overflow-hidden py-12 md:py-20">
     <div class="section-wrap relative grid items-center gap-10 lg:grid-cols-[1.03fr_0.97fr]">
       <div>
         <span class="rail-label">2026年リニューアル対応ガイド</span>
         <h1 class="mt-5 text-5xl font-black leading-[0.96] tracking-[-0.07em] text-[#191816] md:text-7xl lg:text-8xl">
-          青梅の坂の上で、<br />鉄道の記憶に会う。
+          青梅鉄道公園の、<br />坂の上の鉄道旅。
         </h1>
+        <p class="mt-4 text-lg font-black leading-8 text-[#8b310e]">青梅の坂の上で、鉄道の記憶に会う。</p>
         <p class="mt-6 max-w-2xl text-lg leading-9 text-[#5d554e]">
           {attraction.summary} 青梅駅から歩いて向かう小さな旅の計画を、料金・交通・周辺散策まで一つにまとめました。
         </p>
@@ -40,6 +41,28 @@ import { faqJsonLd } from '../data/schema';
           <p class="mt-2 text-sm leading-6 text-[#6f665e]">展示車両だけなら約1時間。写真・休憩・体験展示まで楽しむなら余裕を持って。</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section-wrap pt-8 md:pt-10">
+    <div class="rounded-2xl border border-[#e6541a]/25 bg-[#fff1e6] px-5 py-4 text-sm leading-7 text-[#8b310e]">
+      <strong>非公式ガイド：</strong>このサイトは青梅鉄道公園・JR東日本とは無関係の個人が制作した案内です。最新の営業状況・イベント・料金は<a href={attraction.officialUrl} class="font-black underline" target="_blank" rel="noopener">JR東日本 青梅鉄道公園公式ページ</a>をご確認ください。
+    </div>
+  </section>
+
+  <!--
+    鉄道の日イベント：2026年10月10日〜12日開催（JR東日本発表）。
+    イベント終了後（2026年10月13日以降）は、このブロックを削除するか、
+    「過去のイベント」として履歴セクションに移動してください。
+  -->
+  <section class="section-wrap py-8">
+    <div class="rounded-[1.5rem] border border-[#0b4a78]/25 bg-[#e8f2f7] p-6 md:p-8">
+      <span class="rail-label">EVENT・2026.10.10〜12</span>
+      <h2 class="mt-3 text-2xl font-black tracking-[-0.03em] md:text-3xl">鉄道の日イベント（10月10日〜12日）</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-8 text-[#3b342e]">
+        JR東日本の発表により、2026年10月10日〜12日に鉄道の日関連イベントを開催。ミニジオラマ制作体験、クモハ40形車両の特別公開、シミュレータ運転体験などを予定しています。実施内容や事前予約の有無は公式発表をご確認ください。
+      </p>
+      <a href={attraction.officialUrl} class="mt-4 inline-flex text-sm font-black text-[#0b4a78]" target="_blank" rel="noopener">JR東日本 公式情報を見る →</a>
     </div>
   </section>
 
@@ -152,6 +175,27 @@ import { faqJsonLd } from '../data/schema';
           <div class="mt-5"><ItineraryButton id={plan.id} title={plan.title} category="モデルコース" note={plan.stops.join(' / ')} compact /></div>
         </article>
       ))}
+    </div>
+  </section>
+
+  <section class="section-wrap py-16 md:py-24">
+    <SectionHeading eyebrow="MORE GUIDES" title="詳しく見る" lead="展示車両、2026年のリニューアル、現地の写真など、目的別のページを用意しました。" />
+    <div class="grid gap-5 md:grid-cols-3">
+      <a href="/exhibits/" class="paper-card p-6 transition hover:-translate-y-0.5">
+        <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">EXHIBITS</p>
+        <h3 class="mt-3 text-2xl font-black">展示車両を確認</h3>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">0系新幹線、D51、ED16、201系など、公園で見られる車両をまとめました。</p>
+      </a>
+      <a href="/renewal/" class="paper-card p-6 transition hover:-translate-y-0.5">
+        <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">RENEWAL</p>
+        <h3 class="mt-3 text-2xl font-black">2026年リニューアル</h3>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">2026年3月の再オープンで追加された車両や、変更された展示について解説します。</p>
+      </a>
+      <a href="/photos/" class="paper-card p-6 transition hover:-translate-y-0.5">
+        <p class="text-xs font-black tracking-[0.16em] text-[#8b310e]">PHOTOS</p>
+        <h3 class="mt-3 text-2xl font-black">写真で巡る</h3>
+        <p class="mt-3 text-sm leading-7 text-[#6f665e]">クレジット付きの実写写真で、訪問前のイメージをつかめます。</p>
+      </a>
     </div>
   </section>
 
