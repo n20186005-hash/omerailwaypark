@@ -46,11 +46,21 @@ const areas = [...new Set(places.map((place) => place.area))];
     </div>
   </section>
 
+  <section class="section-wrap pb-16" id="ome-line-west">
+    <SectionHeading title="青梅線で軍畑・川井から奥多摩へ" lead="青梅鉄道公園から先も鉄道で。軍畑では鉄橋、川井・古里では川沿いの施設、鳩ノ巣・白丸では谷と旧道、奥多摩駅では渓谷と温泉を巡れます。" />
+    <div class="paper-card grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-4">
+      <a class="font-bold text-[#0b4a78] underline" href="#軍畑">軍畑の見学先</a>
+      <a class="font-bold text-[#0b4a78] underline" href="#川井・古里">川井・古里の見学先</a>
+      <a class="font-bold text-[#0b4a78] underline" href="#鳩ノ巣・白丸">鳩ノ巣・白丸の見学先</a>
+      <a class="font-bold text-[#0b4a78] underline" href="#奥多摩駅・氷川">奥多摩駅・氷川の見学先</a>
+    </div>
+  </section>
+
   <section class="section-wrap pb-16 md:pb-24" id="area-guides">
     <SectionHeading title="エリア別の見学ガイド" lead="青梅宿の町歩き、吉野梅郷、多摩川沿い、御岳山から、次に訪ねる場所を選べます。" />
     <div class="grid gap-6 md:grid-cols-2">
       {areas.map((area) => (
-        <section class="paper-card p-6 md:p-8">
+        <section class="paper-card scroll-mt-24 p-6 md:p-8" id={area}>
           <h3 class="text-2xl font-black">{area}</h3>
           <ul class="mt-5 divide-y divide-[#e6ded4]">
             {places.filter((place) => place.area === area).map((place) => (

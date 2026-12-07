@@ -29,6 +29,10 @@ const stayByArea: Record<string, string> = {
   '御岳渓谷エリア': '川辺を朝から歩くなら、御嶽駅周辺や沢井から移動しやすい宿を選びます。',
   '御岳山エリア': '山上で朝夕を過ごすなら御岳山の宿坊が候補です。翌朝の出発時刻と食事の時間を合わせて確認します。',
   '塩船観音寺エリア': '花の時期に朝から訪ねるなら、河辺・青梅の駅からバスに接続しやすい場所が便利です。',
+  '軍畑': '軍畑は途中下車で立ち寄り、宿泊は前後の行程に合わせて青梅駅周辺や御嶽駅周辺を拠点にします。',
+  '川井・古里': '日帰りなら青梅線の駅を基点に。川井で一泊する場合はキャンプ場の宿泊用区画を事前に予約します。',
+  '鳩ノ巣・白丸': '谷歩きを朝から楽しむなら鳩ノ巣周辺、列車やバスを乗り継ぐなら奥多摩駅周辺が便利です。',
+  '奥多摩駅・氷川': '渓谷と温泉を徒歩で巡るなら奥多摩駅周辺が便利です。翌日は駅前からバスで日原や奥多摩湖にも向かえます。',
   '岩蔵温泉郷エリア': '青梅市東部を続けて回るなら岩蔵温泉郷、鉄道中心なら青梅線の駅近くが拠点になります。',
 };
 const stay = stayByArea[place.area];
@@ -58,7 +62,7 @@ const facts = [
       </div>
       <figure>
         <div class="image-frame aspect-[4/3]"><img src={place.image} alt={place.name} fetchpriority="high" /></div>
-        <figcaption class="mt-2 text-sm text-[#6f665e]">写真掲載元 <a class="underline" href={place.photoSource}>青梅市観光協会</a></figcaption>
+        <figcaption class="mt-2 text-sm text-[#6f665e]">写真掲載元 <a class="underline" href={place.photoSource}>{place.photoCredit ?? "青梅市観光協会"}</a></figcaption>
       </figure>
     </div>
   </section>
@@ -104,7 +108,8 @@ const facts = [
             ))}
           </dl>
           <p class="mt-4"><a class="font-bold text-[#0b4a78] underline" href={map}>{place.name}への地図・経路</a></p>
-          <p class="mt-3"><a class="font-bold text-[#0b4a78] underline" href={place.source}>観光協会の施設案内</a></p>
+          <p class="mt-3"><a class="font-bold text-[#0b4a78] underline" href={place.source}>施設・現地の案内</a></p>
+          {place.trailStatus && <p class="mt-3"><a class="font-bold text-[#0b4a78] underline" href={place.trailStatus}>遊歩道の通行状況</a></p>}
           <div class="mt-5"><ItineraryButton id={place.slug} title={place.name} category="周辺スポット" note={place.intro} compact /></div>
         </section>
         <section id="reviews" class="paper-card p-6 md:p-8">
