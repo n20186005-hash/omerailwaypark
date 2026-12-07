@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ItineraryButton from '../../components/ItineraryButton.astro';
 import { places, placeHref, placeMap, type Place } from '../../data/nearby';
 import { omeLineGuides } from '../../data/ome-line-guide';
+import { earlierVisitGuides, visitFacts } from '../../data/earlier-visit-guides';
 import { site } from '../../config/site';
 
 export function getStaticPaths() {
@@ -15,7 +16,13 @@ interface Props {
 const { place } = Astro.props;
 const map = placeMap(place);
 const detail = omeLineGuides[place.slug];
-const questions = [...place.questions, ...(detail?.faq ?? [])];
+const earlier = earlierVisitGuides[place.slug];
+const updates = visitFacts[place.slug];
+const hours = updates?.hours ?? (place.hours || '日中に訪ね、境内や公開範囲の案内に従います。');
+const fee = updates?.fee ?? place.fee;
+const management = detail?.management ?? updates?.management;
+const source = detail?.source ?? updates?.source ?? place.source;
+const questions = [...place.questions, ...(detail?.faq ?? earlier?.faq ?? [])];
 const nearby = places.filter((other) => other.slug !== place.slug && other.area === place.area).slice(0, 4);
 const breadcrumbs = {
   '@context': 'https://schema.org',
@@ -43,8 +50,8 @@ const facts = [
   ['所在地・入口', place.address || place.area],
   ['滞在の目安', place.duration],
   ['最寄り・アクセス', place.access],
-  ['開館・利用時間', place.hours],
-  ['入場料・利用料', place.fee],
+  ['開館・利用時間', hours],
+  ['入場料・利用料', fee],
 ].filter(([, value]) => value);
 ---
 
@@ -56,8 +63,8 @@ const facts = [
         <span class="rail-label">{place.area}</span>
         <h1 class="mt-4 text-4xl font-black leading-tight tracking-[-0.05em] md:text-6xl">{place.name}</h1>
         <p class="mt-5 text-lg leading-8 text-[#6f665e]">{place.intro}</p>
-        {place.rating && <p class="mt-3 font-bold">{place.rating.score} / 5（{place.rating.count}件・{place.rating.platform}）</p>}
-        {place.hours && <p class="mt-3 font-bold">{place.hours}</p>}
+        {place.rating ? <p class="mt-3 font-bold">{place.rating.score} / 5（{place.rating.count}件・{place.rating.platform}）</p> : <a class="mt-3 inline-block text-sm font-bold text-[#0b4a78] underline" href="#reviews">訪問者の評価</a>}
+        <p class="mt-3 font-bold">{hours}</p>
         <div class="mt-5 flex flex-wrap gap-4">
           <a class="font-bold text-[#0b4a78] underline" href={map}>Google マップで場所を見る</a>
           <a class="font-bold text-[#0b4a78] underline" href="#reviews">口コミを見る</a>
@@ -70,10 +77,19 @@ const facts = [
     </div>
   </section>
 
-  <section class="section-wrap pb-8" aria-labelledby="about-place">
-    <div class="paper-card space-y-4 p-6 md:p-8">
+  <div class="section-wrap space-y-6 pb-16">
+    <section class="paper-card space-y-4 p-6 md:p-8">
+      <h2 class="text-3xl font-black">探索のはじめに</h2>
+      <p class="leading-8">{place.route[0]} 最初の訪問は{place.duration}を目安に行程を組みます。</p>
+      <h3 class="text-xl font-black">訪問のヒント</h3>
+      <p class="leading-8">{detail?.walk ?? place.tip}</p>
+      <h3 class="text-xl font-black">ここで見たいもの</h3>
+      <p class="leading-8">{place.route[1]}</p>
+    </section>
+
+    <section class="paper-card space-y-4 p-6 md:p-8" aria-labelledby="about-place">
       <h2 id="about-place" class="text-3xl font-black">{place.name}について</h2>
-      {detail && <p class="font-bold leading-8">{detail.management} <a class="text-[#0b4a78] underline" href={detail.source ?? place.source}>管理・施設案内</a></p>}
+      {management && <p class="font-bold leading-8">{management} <a class="text-[#0b4a78] underline" href={source}>管理・施設案内</a></p>}
       <p class="max-w-4xl leading-8">{place.about}</p>
       {place.contact && (
         <p class="leading-8">
@@ -81,80 +97,86 @@ const facts = [
           {place.contactSource && <> <a class="font-bold text-[#0b4a78] underline" href={place.contactSource}>案内元</a></>}
         </p>
       )}
-    </div>
-  </section>
+    </section>
 
-  <div class="section-wrap pb-16">
-    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)]">
-      <div class="space-y-6">
-        <section class="paper-card space-y-4 p-6 md:p-8">
-          <h3 class="text-xl font-black">見学のヒント</h3>
-          <p class="leading-8">{place.tip}</p>
-        </section>
-        <section class="paper-card space-y-4 p-6 md:p-8">
-          <h2 class="text-3xl font-black">見どころと歩き方</h2>
-          {detail && (
-            <>
-              <h3 class="text-xl font-black">歴史・建物・景観の見どころ</h3>
-              <p class="leading-8">{detail.highlight}</p>
-              <h3 class="text-xl font-black">駅からの行程を組む</h3>
-              <p class="leading-8">{detail.walk}</p>
-            </>
-          )}
-          <ol class="list-decimal space-y-3 pl-6 leading-8">
-            {place.route.map((step) => <li>{step}</li>)}
-          </ol>
-          <h3 class="text-xl font-black">写真を撮るなら</h3>
-          <p class="leading-8">{place.photo}</p>
-          {detail && <p class="leading-8">{detail.photo}</p>}
-        </section>
-        <section class="paper-card p-6 md:p-8">
-          <h2 class="mb-5 text-3xl font-black">よくある質問</h2>
-          <dl class="space-y-4 leading-8">
-            {questions.map(([question, answer]) => (
-              <div><dt class="font-black">{question}</dt><dd>{answer}</dd></div>
-            ))}
-          </dl>
-        </section>
+    <section class="paper-card space-y-5 p-6 md:p-8">
+      <h2 class="text-3xl font-black">基本情報</h2>
+      <table class="w-full text-left leading-7">
+        <caption class="sr-only">{place.name}の基本情報</caption>
+        <tbody class="divide-y divide-[#e6ded4]">
+          {facts.map(([label, value]) => (
+            <tr><th scope="row" class="w-1/3 py-3 pr-3 align-top">{label}</th><td class="py-3">{value}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="grid gap-6 border-t border-[#e6ded4] pt-5 md:grid-cols-3">
+        <div><h3 class="text-xl font-black">開館・利用時間</h3><p class="mt-2 leading-7">{hours}</p></div>
+        <div>
+          <h3 class="text-xl font-black">入場料・利用料</h3>
+          {fee ? <p class="mt-2 leading-7">{fee}</p> : <a class="mt-2 inline-block font-bold text-[#0b4a78] underline" href={source}>公開範囲・見学条件の案内</a>}
+        </div>
+        <div><h3 class="text-xl font-black">アクセス方法</h3><p class="mt-2 leading-7">{place.access}</p></div>
       </div>
-      <div class="space-y-6">
-        <section class="paper-card p-6 md:p-8">
-          <h2 class="mb-4 text-2xl font-black">基本情報・アクセス</h2>
-          <dl class="divide-y divide-[#e6ded4]">
-            {facts.map(([label, value]) => (
-              <div class="py-3"><dt class="font-black">{label}</dt><dd class="mt-1 leading-7">{value}</dd></div>
-            ))}
-          </dl>
-          <p class="mt-4"><a class="font-bold text-[#0b4a78] underline" href={map}>{place.name}への地図・経路</a></p>
-          <p class="mt-3"><a class="font-bold text-[#0b4a78] underline" href={place.source}>施設・現地の案内</a></p>
-          {place.trailStatus && <p class="mt-3"><a class="font-bold text-[#0b4a78] underline" href={place.trailStatus}>遊歩道の通行状況</a></p>}
-          <div class="mt-5"><ItineraryButton id={place.slug} title={place.name} category="周辺スポット" note={place.intro} compact /></div>
-        </section>
-        <section id="reviews" class="paper-card p-6 md:p-8">
-          <h2 class="mb-4 text-2xl font-black">訪問者の口コミ・評価</h2>
-          {place.rating && (
-            <p class="mb-3">
-              <a class="font-bold text-[#0b4a78] underline" href={place.rating.url}>{place.rating.platform} {place.rating.score} / 5（{place.rating.count}件）</a>
-              <span class="block text-sm">2026年12月7日参照</span>
-            </p>
-          )}
-          <a class="font-bold text-[#0b4a78] underline" href={map}>{place.name}の口コミを Google マップで見る</a>
-        </section>
-        {stay && (
-          <section class="paper-card p-6 md:p-8">
-            <h2 class="mb-4 text-2xl font-black">泊まるなら</h2>
-            <p class="leading-8">{stay}</p>
-          </section>
-        )}
-        {nearby.length > 0 && (
-          <section class="paper-card p-6 md:p-8">
-            <h2 class="mb-4 text-2xl font-black">一緒に訪ねたい場所</h2>
-            <ul class="space-y-3">
-              {nearby.map((other) => <li><a class="font-bold text-[#0b4a78] underline" href={placeHref(other)}>{other.name}</a></li>)}
-            </ul>
-          </section>
-        )}
-      </div>
-    </div>
+      <p><a class="font-bold text-[#0b4a78] underline" href={source}>開館・利用条件の案内</a></p>
+      {source !== place.source && <p><a class="font-bold text-[#0b4a78] underline" href={place.source}>現地の施設案内</a></p>}
+    </section>
+
+    <section class="paper-card space-y-4 p-6 md:p-8">
+      <h2 class="text-3xl font-black">見どころと歩き方</h2>
+      <h3 class="text-xl font-black">歴史・建物・景観をたどる</h3>
+      <p class="leading-8">{detail?.highlight ?? earlier?.highlight}</p>
+      <h3 class="text-xl font-black">見学ルート</h3>
+      <ol class="list-decimal space-y-3 pl-6 leading-8">
+        {place.route.map((step) => <li>{step}</li>)}
+      </ol>
+      <h3 class="text-xl font-black">見学前に知っておきたいこと</h3>
+      <p class="leading-8">{place.tip}</p>
+      {place.trailStatus && <p><a class="font-bold text-[#0b4a78] underline" href={place.trailStatus}>遊歩道の通行状況</a></p>}
+      <h3 class="text-xl font-black">写真を撮るなら</h3>
+      <p class="leading-8">{place.photo}</p>
+      {detail && <p class="leading-8">{detail.photo}</p>}
+    </section>
+
+    {stay && (
+      <section class="paper-card p-6 md:p-8">
+        <h2 class="mb-4 text-2xl font-black">泊まるなら</h2>
+        <p class="leading-8">{stay}</p>
+      </section>
+    )}
+
+    <section id="reviews" class="paper-card p-6 md:p-8">
+      <h2 class="mb-4 text-2xl font-black">訪問者の口コミ・評価</h2>
+      {place.rating && (
+        <p class="mb-3">
+          <a class="font-bold text-[#0b4a78] underline" href={place.rating.url}>{place.rating.platform} {place.rating.score} / 5（{place.rating.count}件）</a>
+          <span class="block text-sm">2026年12月7日参照</span>
+        </p>
+      )}
+      <a class="font-bold text-[#0b4a78] underline" href={map}>{place.name}の口コミを Google マップで見る</a>
+    </section>
+
+    <section class="paper-card space-y-4 p-6 md:p-8">
+      <h2 class="text-3xl font-black">交通案内・地図</h2>
+      <p class="leading-8">{place.address || place.area}</p>
+      <a class="font-bold text-[#0b4a78] underline" href={map}>{place.name}への地図・経路</a>
+      <div><ItineraryButton id={place.slug} title={place.name} category="周辺スポット" note={place.intro} compact /></div>
+    </section>
+
+    <section class="paper-card p-6 md:p-8">
+      <h2 class="mb-5 text-3xl font-black">よくある質問</h2>
+      <dl class="space-y-4 leading-8">
+        {questions.map(([question, answer]) => (
+          <div><dt class="font-black">{question}</dt><dd>{answer}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="paper-card p-6 md:p-8">
+      <h2 class="mb-4 text-2xl font-black">周辺の見学ガイド</h2>
+      {nearby.length > 0 && <ul class="mb-4 space-y-3">
+        {nearby.map((other) => <li><a class="font-bold text-[#0b4a78] underline" href={placeHref(other)}>{other.name}</a></li>)}
+      </ul>}
+      <a class="font-bold text-[#0b4a78] underline" href="/nearby/">すべての周辺スポットを見る</a>
+    </section>
   </div>
 </BaseLayout>
