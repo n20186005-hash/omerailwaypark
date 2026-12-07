@@ -9,6 +9,7 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  showPrimaryAttraction?: boolean;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -17,13 +18,14 @@ const {
   description = site.description,
   image = site.defaultImage,
   structuredData = [],
+  showPrimaryAttraction = true,
 } = Astro.props;
 
 const pageTitle = title === site.name ? title : `${title}｜${site.name}`;
 const canonicalUrl = new URL(Astro.url.pathname, site.url).toString();
 const imageUrl = new URL(image, site.url).toString();
 const extraStructuredData = Array.isArray(structuredData) ? structuredData : [structuredData];
-const jsonLdBlocks = [attractionJsonLd, ...extraStructuredData].filter(Boolean);
+const jsonLdBlocks = [showPrimaryAttraction && attractionJsonLd, ...extraStructuredData].filter(Boolean);
 ---
 
 <!doctype html>

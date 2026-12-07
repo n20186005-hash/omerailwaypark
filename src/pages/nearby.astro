@@ -3,6 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ItineraryButton from '../components/ItineraryButton.astro';
 import { nearbySpots, recommendedPlans } from '../data/attraction';
+import { places, placeHref } from '../data/nearby';
+
+const areas = [...new Set(places.map((place) => place.area))];
 ---
 
 <BaseLayout title="周辺スポット・モデルコース" description="青梅鉄道公園と一緒に回りたい昭和レトロ商品博物館、津雲邸、釜の淵公園、梅岩寺などを紹介。" image="/images/shinkansen-0-series.webp">
@@ -34,10 +37,30 @@ import { nearbySpots, recommendedPlans } from '../data/attraction';
             <span class="inline-flex rounded-full bg-[#e8f2f7] px-3 py-1 text-xs font-black text-[#0b4a78]">目安 {spot.duration}</span>
           </div>
           <p class="mt-4 text-sm leading-7 text-[#6f665e]">{spot.note}</p>
-          <div class="mt-5">
+          <div class="mt-5 flex flex-wrap items-center gap-4">
+            <a href={`/nearby/${spot.id}/`} class="font-bold text-[#0b4a78] underline">{spot.name}の見学ガイド</a>
             <ItineraryButton id={spot.id} title={spot.name} category="周辺スポット" note={spot.note} compact />
           </div>
         </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24" id="area-guides">
+    <SectionHeading title="エリア別の見学ガイド" lead="青梅宿の町歩き、吉野梅郷、多摩川沿い、御岳山から、次に訪ねる場所を選べます。" />
+    <div class="grid gap-6 md:grid-cols-2">
+      {areas.map((area) => (
+        <section class="paper-card p-6 md:p-8">
+          <h3 class="text-2xl font-black">{area}</h3>
+          <ul class="mt-5 divide-y divide-[#e6ded4]">
+            {places.filter((place) => place.area === area).map((place) => (
+              <li class="py-3">
+                <a class="font-bold text-[#0b4a78] underline" href={placeHref(place)}>{place.name}</a>
+                <p class="mt-1 text-sm leading-6 text-[#6f665e]">{place.intro}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
     </div>
   </section>

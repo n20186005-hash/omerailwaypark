@@ -26,6 +26,18 @@ import { accessSteps, attraction } from '../data/attraction';
     </div>
   </section>
 
+  <section class="section-wrap pb-12">
+    <div class="paper-card p-6 md:p-8">
+      <h2 class="text-2xl font-black">青梅鉄道公園の基本情報</h2>
+      <dl class="mt-4 space-y-3 leading-7">
+        <div><dt class="font-black">所在地</dt><dd>{attraction.address.formatted}</dd></div>
+        <div><dt class="font-black">開園時間</dt><dd>{attraction.openingHoursText}（休園：{attraction.closedText}）</dd></div>
+        <div><dt class="font-black">運営</dt><dd>JR東日本 八王子支社。<a class="font-bold text-[#0b4a78] underline" href={attraction.officialUrl}>公式案内</a></dd></div>
+        <div><dt class="font-black">来園者の評価</dt><dd><a class="font-bold text-[#0b4a78] underline" href="https://maps.app.goo.gl/JXwehxoKfsNkyS658">{attraction.rating.value} / 5（{attraction.rating.count.toLocaleString('ja-JP')}件）</a> {attraction.rating.source}</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <section class="section-wrap pb-16 md:pb-24">
     <SectionHeading eyebrow="ROUTE" title="行き方の詳細" lead="最寄り駅、徒歩、車利用時の考え方を事前に確認しておきましょう。" />
     <div class="grid gap-5 md:grid-cols-2">
