@@ -5,7 +5,11 @@ import InfoPill from '../components/InfoPill.astro';
 import ItineraryButton from '../components/ItineraryButton.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import { attraction, highlights, foodSpots, nearbySpots, recommendedPlans, faqs } from '../data/attraction';
+import { places, placeHref } from '../data/nearby';
 import { faqJsonLd } from '../data/schema';
+
+const nearbyFeatured = ['showa-retro', 'okusawa-railway-bridge', 'seseragi-art-museum', 'hatonosu-gorge', 'hikawa-gorge', 'moegi-hot-spring'];
+const featuredPlaces = nearbyFeatured.flatMap((slug) => places.filter((place) => place.slug === slug));
 ---
 
 <BaseLayout title="青梅鉄道公園ガイド｜2026年リニューアル・料金・営業時間・アクセス" description="青梅鉄道公園の2026年最新ガイド。リニューアル後の展示車両、入園料、営業時間、駐車場、青梅駅からのアクセス、周辺ランチを紹介。子連れのお出かけにも役立つ非公式ガイドです。" structuredData={faqJsonLd}>
@@ -151,14 +155,27 @@ import { faqJsonLd } from '../data/schema';
           {nearbySpots.slice(0, 2).map((spot) => (
             <article class="rounded-2xl border border-black/10 bg-white/60 p-5">
               <p class="text-xs font-black tracking-[0.16em] text-[#0b4a78]">{spot.type}</p>
-              <h4 class="mt-2 text-xl font-black">{spot.name}</h4>
+              <h4 class="mt-2 text-xl font-black"><a href={`/nearby/${spot.id}/`}>{spot.name}</a></h4>
               <p class="mt-2 text-sm leading-7 text-[#6f665e]">{spot.note}</p>
-              <div class="mt-4"><ItineraryButton id={spot.id} title=<a href={`/nearby/${spot.id}/`}>{spot.name}</a> category="周辺スポット" note={spot.note} compact /></div>
+              <div class="mt-4"><ItineraryButton id={spot.id} title={spot.name} category="周辺スポット" note={spot.note} compact /></div>
             </article>
           ))}
         </div>
         <a href="/nearby/" class="mt-6 inline-flex text-sm font-black text-[#e6541a]">もっと見る →</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-16 md:pb-24" aria-labelledby="nearby-trips">
+    <div class="paper-card p-6 md:p-8">
+      <h2 id="nearby-trips" class="text-3xl font-black">周辺をめぐる</h2>
+      <p class="mt-3 leading-7 text-[#6f665e]">青梅宿の町歩きから、青梅線で訪ねる鉄橋、美術館、渓谷、温泉まで。</p>
+      <ul class="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+        {featuredPlaces.map((place) => (
+          <li><a class="font-bold text-[#0b4a78] underline" href={placeHref(place)}>{place.name}</a><span class="mt-1 block text-sm text-[#6f665e]">{place.area}</span></li>
+        ))}
+      </ul>
+      <a href="/nearby/" class="mt-6 inline-flex font-bold text-[#0b4a78] underline">すべての周辺スポットを見る</a>
     </div>
   </section>
 

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ItineraryButton from '../../components/ItineraryButton.astro';
 import { places, placeHref, placeMap, type Place } from '../../data/nearby';
+import { omeLineGuides } from '../../data/ome-line-guide';
 import { site } from '../../config/site';
 
 export function getStaticPaths() {
@@ -13,6 +14,8 @@ interface Props {
 }
 const { place } = Astro.props;
 const map = placeMap(place);
+const detail = omeLineGuides[place.slug];
+const questions = [...place.questions, ...(detail?.faq ?? [])];
 const nearby = places.filter((other) => other.slug !== place.slug && other.area === place.area).slice(0, 4);
 const breadcrumbs = {
   '@context': 'https://schema.org',
@@ -67,33 +70,48 @@ const facts = [
     </div>
   </section>
 
+  <section class="section-wrap pb-8" aria-labelledby="about-place">
+    <div class="paper-card space-y-4 p-6 md:p-8">
+      <h2 id="about-place" class="text-3xl font-black">{place.name}について</h2>
+      {detail && <p class="font-bold leading-8">{detail.management} <a class="text-[#0b4a78] underline" href={detail.source ?? place.source}>管理・施設案内</a></p>}
+      <p class="max-w-4xl leading-8">{place.about}</p>
+      {place.contact && (
+        <p class="leading-8">
+          {place.contact}
+          {place.contactSource && <> <a class="font-bold text-[#0b4a78] underline" href={place.contactSource}>案内元</a></>}
+        </p>
+      )}
+    </div>
+  </section>
+
   <div class="section-wrap pb-16">
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.65fr)]">
       <div class="space-y-6">
         <section class="paper-card space-y-4 p-6 md:p-8">
-          <h2 class="text-3xl font-black">{place.name}について</h2>
-          <p class="leading-8">{place.about}</p>
-          {place.contact && (
-            <p class="leading-8">
-              {place.contact}
-              {place.contactSource && <> <a class="font-bold text-[#0b4a78] underline" href={place.contactSource}>案内元</a></>}
-            </p>
-          )}
           <h3 class="text-xl font-black">見学のヒント</h3>
           <p class="leading-8">{place.tip}</p>
         </section>
         <section class="paper-card space-y-4 p-6 md:p-8">
           <h2 class="text-3xl font-black">見どころと歩き方</h2>
+          {detail && (
+            <>
+              <h3 class="text-xl font-black">歴史・建物・景観の見どころ</h3>
+              <p class="leading-8">{detail.highlight}</p>
+              <h3 class="text-xl font-black">駅からの行程を組む</h3>
+              <p class="leading-8">{detail.walk}</p>
+            </>
+          )}
           <ol class="list-decimal space-y-3 pl-6 leading-8">
             {place.route.map((step) => <li>{step}</li>)}
           </ol>
           <h3 class="text-xl font-black">写真を撮るなら</h3>
           <p class="leading-8">{place.photo}</p>
+          {detail && <p class="leading-8">{detail.photo}</p>}
         </section>
         <section class="paper-card p-6 md:p-8">
           <h2 class="mb-5 text-3xl font-black">よくある質問</h2>
           <dl class="space-y-4 leading-8">
-            {place.questions.map(([question, answer]) => (
+            {questions.map(([question, answer]) => (
               <div><dt class="font-black">{question}</dt><dd>{answer}</dd></div>
             ))}
           </dl>

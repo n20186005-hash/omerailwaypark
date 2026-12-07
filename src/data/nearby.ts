@@ -941,7 +941,17 @@ export const places: Place[] = [
 
 export const placeHref = (place: Place) => `/nearby/${place.slug}/`;
 
+const mapEntrances: Record<string, string> = {
+  'okusawa-railway-bridge': '東京都青梅市二俣尾 軍畑駅 平溝川',
+  'koritsuki-inugusu': '東京都西多摩郡奥多摩町小丹波 古里附橋',
+  'hatonosu-gorge': '東京都西多摩郡奥多摩町棚沢 鳩ノ巣小橋',
+  'kazuma-cutting': '東京都西多摩郡奥多摩町白丸 旧青梅街道',
+  'hikawa-gorge': '東京都西多摩郡奥多摩町氷川 氷川小橋',
+};
+
 export function placeMap(place: Place) {
-  const location = place.address.startsWith('東京都') ? place.address : `東京都青梅市 ${place.address}`;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name} ${location.trim()}`)}`;
+  const address = mapEntrances[place.slug] ?? place.address;
+  const location = address.startsWith('東京都') ? address : `東京都${address.startsWith('青梅市') ? '' : '青梅市 '}${address}`;
+  const query = new URLSearchParams({ api: '1', query: `${place.name} ${location.trim()}` });
+  return `https://www.google.com/maps/search/?${query}`;
 }
