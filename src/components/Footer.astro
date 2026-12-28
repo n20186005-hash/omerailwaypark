@@ -1,5 +1,6 @@
 ---
 import { navItems, attraction } from '../data/attraction';
+import { site } from '../config/site';
 ---
 
 <footer class="mt-24 border-t border-black/10 bg-[#191816] text-[#fff9ef]">
@@ -36,4 +37,25 @@ import { navItems, attraction } from '../data/attraction';
       <p>写真・行程リスト・記念カードの処理は端末内で完結します。</p>
     </div>
   </div>
+  <div class="border-t border-white/10">
+    <details id="privacy-settings" class="section-wrap py-4 text-sm leading-7 text-white/80" data-analytics-id={site.ga4Id}>
+      <summary class="w-fit cursor-pointer rounded font-bold focus-visible:outline-2 focus-visible:outline-offset-4">プライバシー・アクセス解析の設定</summary>
+      <p class="mt-2 max-w-2xl">
+        許可した場合に限り、サイトの利用状況を把握するために Google アナリティクスを読み込みます。
+        Google はアクセス情報を受け取り、Cookie を使用する場合があります。設定はこのブラウザーに保存され、ここでいつでも取り消せます。
+      </p>
+      <p class="mt-2 max-w-2xl">
+        埋め込み地図には Google マップを使用しています。宿泊リンクを開くと Trip.com に移動し、予約先に紹介元が伝わります。
+        外部サービスでは各提供元のプライバシーポリシーが適用されます。
+      </p>
+      <div class="mt-3 flex flex-wrap gap-3" data-analytics-controls hidden>
+        <button type="button" data-analytics-choice="granted" class="rounded-full border border-white/40 px-4 py-2 font-bold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4">解析を許可する</button>
+        <button type="button" data-analytics-choice="denied" class="rounded-full border border-white/40 px-4 py-2 font-bold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4">解析を許可しない</button>
+      </div>
+      <p class="mt-2" role="status" data-analytics-status>アクセス解析は無効です。</p>
+    </details>
+  </div>
 </footer>
+<script>
+  import '../scripts/analytics-consent';
+</script>

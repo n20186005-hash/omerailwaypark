@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import ItineraryButton from '../components/ItineraryButton.astro';
 import { accessSteps, attraction } from '../data/attraction';
+const hotelUrl = 'https://www.trip.com/hotels/ome-hotel-detail-5518107/kamenoi-hotel-ome/?Allianceid=7974128&SID=339317763&trip_sub1=&trip_sub3=D22817069';
 ---
 
 <BaseLayout title="青梅鉄道公園のアクセス・駐車場｜青梅駅から徒歩15分" description="青梅鉄道公園への電車・徒歩アクセス、青梅駅から徒歩約15分の坂道の注意点、専用駐車場なしの駐車情報をまとめました。" image="/images/ed16-electric.webp">
@@ -23,6 +24,18 @@ import { accessSteps, attraction } from '../data/attraction';
       <div class="image-frame aspect-[4/3]">
         <img src="/images/ed16-electric.webp" alt="青梅鉄道公園の電気機関車展示" loading="eager" />
       </div>
+    </div>
+  </section>
+
+  <section class="section-wrap pb-12" aria-labelledby="stay-heading">
+    <div class="paper-card p-4 sm:p-6 md:p-8">
+      <h2 id="stay-heading" class="text-2xl font-black">青梅で一泊するなら</h2>
+      <p class="mt-3 max-w-2xl leading-7 text-[#6f665e]">
+        KAMENOI HOTEL OME（亀の井ホテル 青梅）は、鉄道公園から約2.5kmの多摩川沿いにある温泉宿です。
+        宿泊を予定している方は、希望日の空室と料金をご確認ください。公園の入園券は別で、日帰りの見学に宿泊予約は不要です。
+      </p>
+      <a class="station-btn mt-5 min-h-16 w-full !px-2 !py-2 text-center !text-lg !font-black !leading-tight !tracking-normal focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#0b4a78] sm:w-[300px]" href={hotelUrl} rel="sponsored" aria-describedby="stay-disclosure">Trip.comで空室・料金を見る</a>
+      <p id="stay-disclosure" class="mt-3 text-sm leading-6 text-[#6f665e]">このリンクから予約すると、当サイトが紹介料を受け取る場合があります。</p>
     </div>
   </section>
 
