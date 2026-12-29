@@ -2,6 +2,7 @@
   "name": "ome-railway-park-guide",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@9.10.0",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

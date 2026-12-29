@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { places, placeHref } from '../data/nearby';
+
+const jr = 'https://www.jreast.co.jp/hachioji/ome-railway-park/';
+const routes = [
+  {
+    label:'文化', name:'青梅宿で昭和の色を探す', color:'#923a24', span:'青梅駅発着・2〜3時間',
+    note:'小さな展示室をゆっくり巡りたい人に。金〜日曜の10時前に駅を出ると、参拝の後に両館が開く。青梅街道沿いを東へ進み、最後は駅へ徒歩約10分。',
+    stops:[
+      ['sumiyoshi-shrine','青梅駅から徒歩3〜5分','朝・15分','石段を上り、社殿の彫刻を探す。通常の参拝は予約不要。'],
+      ['showa-retro','石段を下り、街道沿いに徒歩3〜8分','10時台・35分','菓子箱の書体と配色に注目。入館有料。'],
+      ['showa-gentokan','住江町を徒歩2〜5分','昼前・30分','猫の墨絵と布の作品を見比べる。入館有料。']
+    ],
+    tip:'個人なら最初の窓口で共通券の扱いを聞こう。片方が休館なら単館券で十分。', url:'https://www.omekanko.gr.jp/spot/01903/', link:'昭和幻燈館の開館日'
+  },
+  {
+    label:'自然', name:'谷戸の湿地から霞丘陵の林へ', color:'#29633f', span:'東青梅駅から河辺駅・4〜5時間',
+    note:'花と木陰を楽しむ散歩。吹上の花しょうぶは6月頃、塩船のつつじは春が目安。両方の満開を待たず、見たい花で日を選ぶ。',
+    stops:[
+      ['fukiage-iris-park','東青梅駅から徒歩15〜25分','午前・45分','谷戸の低い位置から花を眺める。まつり期間は有料。12〜2月は休園。'],
+      ['shiofune-kannonji','城山通り方面から徒歩15〜30分','昼前・60分','杉の下から本堂へ。つつじ期は入山料を確認。'],
+      ['kasumi-hills-park','寺に隣接する公園の入口まで徒歩5〜15分','午後早め・30分','無料。案内板から近い林の区間だけ往復し、長い縦走路には入らない。']
+    ],
+    tip:'通常の散策は予約不要。吹上が休みなら河辺駅からバスで塩船観音入口へ直行。帰りも同じ停留所まで徒歩約15分、河辺駅まで乗車約10分。', url:'https://www.city.ome.tokyo.jp/soshiki/24/120162.html',link:'吹上の開園期間と料金'
+  },
+  {
+    label:'水辺',name:'御岳橋で川を見て、沢井へ一駅',color:'#145988',span:'御嶽駅から沢井駅・4〜5時間',
+    note:'日本画と渓谷を楽しむ日。内陸の青梅では多摩川が水辺の主役。青梅市が案内した鵜ノ瀬橋西側の補修工事期間は2026年12月1日〜4日。現在の通行状況は市の最新情報と現地の表示で確認しよう。川沿いを歩き通さず、御嶽駅から沢井駅へ電車で移動する。',
+    stops:[
+      ['gyokudo-museum','御嶽駅から御岳橋を渡り徒歩3〜8分','10時台・45分','有料。川合玉堂の描く水の流れを見てから外へ。月曜休館が基本。'],
+      ['mitake-gorge','御岳橋付近の入口まで徒歩3〜8分','昼前・30分','無料。通行できる範囲を往復。増水時は下りず、橋の歩道から川を見る。'],
+      ['ozawa-sake-brewery','御嶽駅に戻り青梅方面へ一駅、沢井駅から徒歩約5分。待ち時間込み30〜60分を確保','午後・60分','川に面した澤乃井園でひと休み。飲食は別料金。蔵内見学は予約制。']
+    ],
+    tip:'見学希望なら先に公式枠を選び、移動に余裕がなければ庭園での休憩だけに。沢井駅へは上り坂を約10分。',url:'https://www.sawanoi-sake.com/service/kengaku/',link:'小澤酒造の見学予約'
+  },
+  {
+    label:'親子',name:'丘の列車と川辺の古民家',color:'#704282',span:'青梅駅発着・4〜5時間',
+    note:'子どもと実物の大きさを比べる一日。坂を上る元気があるうちに鉄道公園へ。駅前に戻って昼食を取り、午後は南の川へ下る。',
+    stops:[
+      ['rail','青梅駅から上り坂を徒歩15〜25分','開園直後・75〜100分','有料。0系の丸い鼻と蒸気機関車の車輪を見比べる。運転体験は原則事前予約。'],
+      ['kamanofuchi','青梅駅経由で徒歩30〜45分（昼食別）','昼過ぎ・30分','無料。水際に下りず、園路で橋と川の曲がり方を観察。'],
+      ['miyazaki-house','公園内の郷土博物館側へ徒歩3〜10分','14時頃・20分','見学無料。屋根の厚みを見上げよう。月曜休館が基本。']
+    ],
+    tip:'運転体験を予約しなくても車両展示は楽しめる。復路は駅まで上りを含め20〜30分。疲れたら昼食後に駅で終了。',url:jr,link:'JR東日本の開園案内・体験予約'
+  },
+  {
+    label:'里山',name:'吉野梅郷から作家の庭へ',color:'#895311',span:'日向和田駅から二俣尾駅・5〜6時間',
+    note:'山の斜面と暮らしの文化を訪ねたい人向け。3月の金〜日曜なら梅ときもの展示を組み合わせやすい。園内の坂は下りの時間も見込もう。',
+    stops:[
+      ['ume-park','日向和田駅から神代橋を渡り徒歩15〜25分','朝・45〜60分','斜面の下から梅の濃淡を見る。観梅期の料金はその年の案内で確認。'],
+      ['kimono-museum','公園を出て住宅地を徒歩5〜10分','10時以降・45分','入館有料。衣装の草花を探す。通常は3〜6月と9〜11月の金〜日曜のみ。'],
+      ['yoshikawa-eiji-museum','日向和田駅へ徒歩約15分。奥多摩方面へ石神前を経て二駅、二俣尾駅から徒歩約15分。列車待ち込み50〜85分','昼食後・60分','有料。庭と執筆の場を訪ねる。入館は16時半まで。']
+    ],
+    tip:'個人で通常展示を見るなら開館日の照合を先に。展示替え中は梅の公園から駅へ戻る。記念館から二俣尾駅へ徒歩約15〜20分。',url:'https://omekimono.tokyo/',link:'青梅きもの博物館の展示予定'
+  }
+];
+const faq = [
+  ['青梅駅で2時間だけなら？','金〜日曜なら文化コースで、住吉神社と展示館を一つ選ぶ。駅に戻る時間を先に決め、余裕があればもう一館へ。'],
+  ['青梅鉄道公園は再開した？','JR東日本によると2026年3月21日に再開。通常は火曜休園。2026年12月29日〜2027年1月2日は通常営業なし。1月1日の早朝特別開園は別扱い。'],
+  ['車なしで御岳渓谷と沢井を回れる？','JR青梅線で移動できる。御嶽駅で青梅方面の発車時刻を確認し、橋から駅へ戻る時間を残す。酒蔵見学の予約があればその時刻を優先しよう。'],
+  ['ベビーカーで坂や階段を避けたいときは？','青梅駅から鉄道公園へは坂道。駅前からタクシーを使い、午後の川辺は省いてもよい。きもの博物館にはエレベーターがない。']
+];
+const title = '青梅観光マップ｜電車と徒歩で巡る5コース';
+---
+<BaseLayout title={title} description="青梅観光の15スポットを5つの地図コースで比較。青梅鉄道公園の親子旅、昭和の街歩き、霞丘陵、御岳渓谷、吉野梅郷から、使える時間と季節に合う一日を選ぼう。" showPrimaryAttraction={false}>
+<article class="atlas section-wrap py-16">
+  <span class="rail-label">青梅線沿線の旅</span>
+  <h1>{title}</h1>
+  <p>青梅駅から歩ける昭和の町と鉄道公園。花の丘へは東青梅、渓谷と梅の里へは西の駅が近い。まず使える時間と降りる駅で一つ選ぼう。各コースの時間は現地の駅から帰りの駅まで。長いコースは食事や乗り継ぎの余裕も含む。</p>
+  <div class="overview">
+    <figure>
+      <svg viewBox="0 0 248 272" width="248" height="272" role="img" aria-label="北が上。青梅駅の北に鉄道公園、南に釜の淵、東青梅の北に霞丘陵。西へ日向和田、二俣尾、沢井、御嶽の順。">
+        <path d="M0 136Q48 12 89 81T157 68Q202 0 248 35V0H0" fill="#d6e3ca"/>
+        <path d="M-4 116Q39 105 60 163T123 205T177 220T252 243" stroke="#a6d8e6" stroke-width="13" fill="none"/>
+        <path d="M0 80L75 131L107 157H248" stroke="#383431" stroke-width="5" fill="none"/>
+        <path d="M0 80L75 131L107 157H248" stroke="white" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+        {['M155 157L177 169L199 171','M213 157L213 93L230 69L211 45','M12 88L14 114L50 112','M155 157L163 89L151 213L173 221','M107 157L101 197L82 188L72 132L57 158'].map((d,i)=><path d={d} fill="none" stroke={routes[i].color} stroke-width="4" stroke-linecap="round" stroke-dasharray="4 6"/>)}
+        {[[199,171],[211,45],[14,114],[163,89],[101,197]].map(([x,y],i)=><g><circle cx={x} cy={y} r="12" fill={routes[i].color}/><text x={x} y={y+5} fill="white" text-anchor="middle">{i+1}</text></g>)}
+        <g fill="#252827" paint-order="stroke" stroke="#fffaf0" stroke-width="3" stroke-linejoin="round">
+          <text x="8" y="25">↑北</text><text x="142" y="26">霞丘陵</text>
+          <text x="7" y="68">御嶽</text><text x="43" y="95">沢井</text>
+          <text x="11" y="145">二俣尾</text><text x="36" y="181">日向和田</text>
+          <text x="115" y="70">鉄道公園</text><text x="120" y="144">青梅</text>
+          <text x="181" y="136">東青梅</text><text x="7" y="225">吉野梅郷</text>
+          <text x="123" y="252">釜の淵</text><text x="12" y="261" fill="#145988">多摩川</text>
+        </g>
+      </svg>
+      <figcaption>青梅線と多摩川の位置関係を示す概略図。駅は一部省略。破線は各コースの範囲で、縮尺や道順は実際と異なる。</figcaption>
+    </figure>
+    <nav aria-label="コースを選ぶ">
+      {routes.map((r,i)=><a href={'#course-'+(i+1)} style={{'--tone':r.color}}><strong>{i+1}　{r.label}　{r.span}</strong>{r.name}</a>)}
+    </nav>
+  </div>
+  {routes.map((r,i)=><section id={'course-'+(i+1)} style={{'--tone':r.color}}>
+    <strong>{i+1}　{r.label} ／ {r.span}</strong>
+    <h2>{r.name}</h2><p>{r.note}</p>
+    <ol>{r.stops.map(([slug,transfer,time,detail],j)=>{
+      const p = places.find(place=>place.slug===slug);
+      if(!p && slug!=='rail') throw new Error(slug);
+      return <li><p>{transfer}</p><h3><a href={p?placeHref(p):'/exhibits/'}>{j+1}. {p?.name ?? '青梅鉄道公園'}</a></h3>
+      <p><b>{time}</b>　{detail}</p></li>
+    })}</ol>
+    <aside>{r.tip} <a href={r.url}>{r.link}</a></aside>
+  </section>)}
+  <section><h2>出発前に確認すること</h2>
+    <p>紅葉の週末は午前中に御嶽へ。雨なら街なかの展示に切り替える。<a href="https://www.city.ome.tokyo.jp/site/omekanko/128527.html">青梅市の遊歩道工事情報</a>と現地の規制を優先しよう。</p>
+    <p>帰りの列車とバスの時刻は画像で保存。交通系ICの残高と、小さな受付でカードが使えない場合の現金を用意。海外からは旅券を携帯し、入国条件と保険の連絡先を確認。通信手段と日本のA型プラグも準備しておこう。</p>
+    <p>寺社では参拝の通路を空け、撮影禁止の表示に従う。飲食店でチップは通常不要。救急・消防は119、警察は110。</p>
+    <a href="/nearby/">周辺スポットを選ぶ</a> ／ <a href="/itinerary/">保存した旅程を見る</a>
+  </section>
+  <section><h2>よくある質問</h2>{faq.map(([q,a])=><div><h3>{q}</h3><p>{a}</p></div>)}
+    <a href="https://www.jreast.co.jp/hachioji/ome-itsukaichi/spot/detail423091.html">再開日の案内</a> ／ <a href={jr+'news/2026_news/12_news/01_news/'}>年末年始の休園案内</a>
+  </section>
+</article>
+</BaseLayout>
+<style>
+.atlas{max-width:58rem;line-height:1.85;overflow-wrap:anywhere;--tone:#0b4a78}
+h1,h2,h3,strong{font-weight:900;line-height:1.45}
+h1{font-size:clamp(1.85rem,5vw,3.3rem);margin:1rem 0}
+h2{font-size:1.6rem;margin:.5rem 0}
+h3{font-size:1.2rem;margin-top:1rem}
+p{margin:.7rem 0}
+.overview{display:grid;align-items:center;gap:1.4rem;margin:2rem 0}
+figure{background:#fffaf0;border-radius:1rem;overflow:hidden}
+svg{display:block;width:100%;height:auto;max-width:360px;margin:auto;font:bold 16px sans-serif}
+figcaption{font-size:15px;padding:1rem}
+a{color:var(--rail-blue);text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #9b3213;outline-offset:3px}
+nav a{display:block;padding:.7rem 1rem;border-left:5px solid var(--tone);background:white;margin:.6rem 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+strong{display:block;color:var(--tone)}
+section{border-top:3px solid var(--tone);padding:1.5rem 0 2rem;scroll-margin-top:7rem}
+li{border-left:3px dashed var(--tone);padding:.4rem 0 .4rem 1rem}
+li h3{margin:0}
+aside{background:#fffaf0;padding:1rem;margin-top:1rem}
+@media(min-width:760px){.overview{grid-template-columns:2fr 3fr}}
+</style>
